@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Traffic Accident Data Analysis &amp; Insights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <div class="brand-title">Traffic Accident Analytics</div>
+        <div class="brand-subtitle" id="dataset-badge">No dataset loaded</div>
+      </div>
+
+      <nav class="nav-list" id="nav-list">
+        <button class="nav-item active" data-page="overview">Overview</button>
+        <button class="nav-item" data-page="time">Time Analysis</button>
+        <button class="nav-item" data-page="location">Location Analysis</button>
+        <button class="nav-item" data-page="severity">Severity</button>
+        <button class="nav-item" data-page="conditions">Conditions</button>
+        <button class="nav-item" data-page="vehicles">Vehicles</button>
+        <button class="nav-item" data-page="demographics">Demographics</button>
+        <button class="nav-item" data-page="hotspots">Hotspots</button>
+        <button class="nav-item" data-page="ml">Machine Learning</button>
+        <div class="nav-divider"></div>
+        <button class="nav-item" data-page="quality">Data Quality</button>
+        <button class="nav-item" data-page="dataset">Dataset &amp; Upload</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="export-group">
+          <span class="export-label">Exports</span>
+          <a class="export-link" href="/api/data/export/cleaned" id="export-cleaned-btn">Cleaned CSV</a>
+          <a class="export-link" href="/api/data/export/filtered" id="export-filtered-btn">Filtered CSV</a>
+          <a class="export-link" href="/api/data/export/summary" id="export-summary-btn">Summary Report (.md)</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Top Bar -->
+    <header class="mobile-header">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+        Menu
+      </button>
+      <span class="mobile-title">Traffic Accident Analytics</span>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="main-content">
+      <!-- Global Filter Bar -->
+      <section class="filter-bar" id="filter-bar" aria-label="Global Data Filters" hidden>
+        <div class="filter-bar-header">
+          <span class="filter-title">Active Filters</span>
+          <div class="filter-actions">
+            <span class="filter-status" id="filter-status"></span>
+            <button type="button" class="btn-secondary btn-sm" id="reset-filters-btn">Reset filters</button>
+          </div>
+        </div>
+        <div class="filter-controls" id="filter-controls"></div>
+      </section>
+
+      <!-- Page Header -->
+      <header class="page-header">
+        <div>
+          <h1 class="page-title" id="page-title">Overview</h1>
+          <p class="page-question" id="page-question">What is happening across the recorded traffic accident dataset?</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn-primary btn-sm" id="quick-upload-btn">Upload Dataset</button>
+        </div>
+      </header>
+
+      <!-- Dynamic Page Container -->
+      <div id="page-container" class="page-container"></div>
+    </main>
+  </div>
+
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/filters.js"></script>
+  <script src="/static/js/pages.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
